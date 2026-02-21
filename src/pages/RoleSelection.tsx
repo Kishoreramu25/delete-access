@@ -12,26 +12,12 @@ const RoleSelection: React.FC = () => {
     };
 
     return (
-        <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden font-display">
-            {/* Status Bar Spacer */}
-            <div className="h-12 w-full"></div>
+        <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col items-center justify-center overflow-x-hidden font-display px-6">
 
-            {/* Header */}
-            <header className="px-6 pt-4 pb-8 flex flex-col items-center text-center">
-                <div className="bg-primary/10 p-3 rounded-xl mb-6">
-                    <span className="material-symbols-outlined text-primary text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>
-                        shield_lock
-                    </span>
-                </div>
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2 uppercase">SAFE HER INDIA</h1>
-                <p className="text-slate-500 dark:text-slate-400 text-sm max-w-[300px] leading-relaxed">
-                    From Fear to Freedom — Protecting Every Mother. Empowering Every Girl.
-                </p>
-            </header>
 
             {/* Main Content */}
-            <main className="flex-1 px-6 flex flex-col gap-6">
-                <div className="mb-2">
+            <main className="w-full max-w-md flex flex-col gap-6">
+                <div className="mb-2 text-center">
                     <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Who are you?</h2>
                     <p className="text-sm text-slate-500 dark:text-slate-400">Select your profile to continue to the dashboard.</p>
                 </div>
@@ -98,42 +84,27 @@ const RoleSelection: React.FC = () => {
                     </label>
                 </div>
 
-                {/* Decorative Element */}
-                <div className="mt-4 rounded-2xl overflow-hidden relative h-32 w-full">
-                    {/* Gradient Overlay for visual consistency */}
-                    <div className="absolute inset-0 bg-slate-900/20 z-10 pointer-events-none mix-blend-overlay"></div>
-                    <video
-                        src="/cyber_bg.mp4"
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover"
-                    />
-                </div>
-            </main>
-
-            {/* Footer */}
-            <footer className="p-6 pb-10 flex flex-col items-center gap-4">
+                {/* Get Started Button */}
                 <button
                     onClick={handleContinue}
-                    className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98]"
+                    className="w-full mt-2 bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98]"
                 >
                     Get Started
                 </button>
-                <div className="flex gap-6 mt-2">
+
+                <div className="flex gap-6 justify-center">
                     <a href="#" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Help Center</a>
                     <div className="w-px h-4 bg-slate-300 dark:bg-slate-700"></div>
                     <a href="#" className="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">App Language: Your Mothertongue</a>
                 </div>
-                <p className="text-[11px] text-slate-400 dark:text-slate-600 mt-2 text-center">
+                <p className="text-[11px] text-slate-400 dark:text-slate-600 mt-1 text-center">
                     By continuing, you agree to the CyberShield <br />
                     <span className="underline">Terms of Service</span> and <span className="underline">Privacy Policy</span>.
                 </p>
-            </footer>
+            </main>
 
             {/* Indicator */}
-            <div className="h-1.5 w-32 bg-slate-300 dark:bg-slate-800 rounded-full mx-auto mb-2"></div>
+            <div className="h-1.5 w-32 bg-slate-300 dark:bg-slate-800 rounded-full mx-auto mt-6"></div>
         </div>
     );
 };
