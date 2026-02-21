@@ -94,6 +94,9 @@ document.addEventListener('DOMContentLoaded', () => {
             progText.textContent = `${progNode.num} / ${progNode.total}`;
             progFill.style.width = `${progNode.percent}%`;
         }
+
+        // Auto-center scroll on new step
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function verifyLinks(urlInputs) {
@@ -162,11 +165,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== 5. EVENT LISTENERS =====
 
     // Start Button
-    if (startBtn && introSection && wizardContainer) {
+    if (startBtn && wizardContainer) {
         startBtn.addEventListener('click', () => {
             const heroEntrance = document.querySelector('.hero-entrance');
+            const siteHeader = document.querySelector('.site-header');
             if (heroEntrance) heroEntrance.style.display = 'none';
-            introSection.style.display = 'none';
+            if (siteHeader) siteHeader.style.display = 'none';
+            if (introSection) introSection.style.display = 'none';
             wizardContainer.style.display = 'block';
             if (wizardHeader) wizardHeader.style.display = 'flex';
             stepHistory = [];

@@ -13,56 +13,164 @@
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        .hero-entrance {
-            padding: 80px 20px;
-            text-align: center;
-            background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --border: #e2e8f0;
+            --text-muted: #64748b;
+            --background: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: #1e293b;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .site-header {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
             border-bottom: 1px solid var(--border);
+            background: white;
+        }
+
+        .logo__name {
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .logo__stop {
+            color: var(--primary);
+        }
+
+        .logo__ncii {
+            color: #1e293b;
+        }
+
+        .logo__org {
+            color: var(--primary);
+        }
+
+        .hero-entrance {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+            background: radial-gradient(circle at top, #f0fdf4 0%, #f8fafc 100%);
         }
 
         .hero-entrance h1 {
-            font-size: 2.5rem;
-            color: var(--primary);
+            font-size: 3rem;
+            color: #0f172a;
             margin-bottom: 15px;
             font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
         .hero-entrance .tagline {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             color: var(--text-muted);
-            margin-bottom: 35px;
+            margin-bottom: 40px;
+            max-width: 500px;
         }
 
-        #intro-sections {
-            background: #fff;
-            padding: 60px 20px;
+        .btn {
+            cursor: pointer;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .intro-block {
-            margin-bottom: 50px;
+        .btn--primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2), 0 2px 4px -1px rgba(16, 185, 129, 0.1);
         }
 
-        .intro-block h2 {
-            font-size: 1.75rem;
-            border-bottom: 2px solid var(--orange);
-            display: inline-block;
-            margin-bottom: 20px;
-            padding-bottom: 5px;
+        .btn--primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
         }
 
-        .criteria-box {
-            background: #f8fafc;
-            border-left: 4px solid var(--orange);
-            padding: 25px;
-            margin: 25px 0;
-            border-radius: 0 12px 12px 0;
+        .btn--large {
+            padding: 16px 32px;
+            font-size: 1.1rem;
         }
 
-        /* Adjusting wizard to be very prominent when it appears */
         #wizard-container {
-            margin: -40px auto 40px;
-            position: relative;
-            z-index: 10;
+            max-width: 600px;
+            width: 90%;
+            margin: 40px auto;
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            border: 1px solid var(--border);
+        }
+
+        .wizard-step {
+            text-align: center;
+        }
+
+        .wizard-step p {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.5;
+            color: #0f172a;
+        }
+
+        .q-btn {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .q-btn:hover {
+            background: white;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .wizard-progress-bar {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        #progress-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.4s ease;
+        }
+
+        #progress-text {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
     </style>
 </head>
